@@ -382,11 +382,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     if(!(a&&b&&c)){var f=form.querySelector('[aria-invalid="true"]');if(f)f.focus();return;}
     /* Optional: send the data to your backend / Google Sheet / CRM here. */
     dl.push({event:'generate_lead',form_id:'lead-form',form_name:'Gita course lead',page_location:location.href});
+    try{sessionStorage.setItem('leadName',form.name.value.trim().split(/\s+/)[0]);}catch(err){}
     document.getElementById('form-wrap').style.display='none';
     document.getElementById('thanks').classList.add('show');
-    window.__leadName=form.name.value.trim().split(/\s+/)[0];
-    try{location.hash='thank-you';}catch(err){}
-    dl.push({event:'virtual_pageview',virtual_page_path:location.pathname+'#thank-you',virtual_page_title:'Thank you'});
+    setTimeout(function(){location.href='/thank-you.html';},500);
   });
   form.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){if(i.getAttribute('aria-invalid')==='true')i.setAttribute('aria-invalid','false');});});
 })();
